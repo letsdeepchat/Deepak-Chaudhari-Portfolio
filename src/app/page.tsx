@@ -2,6 +2,8 @@ import Image from 'next/image';
 import SiteHeader from '@/components/site/site-header';
 import Motion from '@/components/site/motion';
 import ContactForm from '@/components/site/contact-form';
+import CompanyLogo from '@/components/site/company-logo';
+import SkillIcon from '@/components/site/skill-icon';
 import {
   achievements,
   articles,
@@ -58,7 +60,7 @@ export default function Home() {
 
             <div className="hero-visual">
               <figure className="portrait-frame">
-                <Image src={profile.photo} alt={`Portrait of ${profile.name}`} priority sizes="(max-width: 900px) 330px, 290px" />
+                <Image src={profile.photo} alt={`Portrait of ${profile.name}`} priority sizes="(max-width: 900px) 300px, 280px" />
                 <figcaption className="portrait-caption">
                   <span>Based in {profile.location}</span>
                   <span>{profile.coordinates}</span>
@@ -89,7 +91,7 @@ export default function Home() {
               {experience.map((job) => (
                 <article className="experience-card" key={job.company}>
                   <div className="experience-meta">
-                    <div className="company-mark">{job.mark}</div>
+                    <CompanyLogo company={job.company} mark={job.mark} logo={job.logo} />
                     <div>
                       <p className="eyebrow">{job.period}</p>
                       <h3>{job.company}</h3>
@@ -105,14 +107,14 @@ export default function Home() {
                       ))}
                     </div>
                   </div>
-                  <ol className="experience-impact">
-                    {job.impact.map((line, index) => (
+                  <ul className="experience-impact">
+                    {job.impact.map((line) => (
                       <li key={line}>
-                        <span>0{index + 1}</span>
+                        <span aria-hidden="true">✦</span>
                         <p>{line}</p>
                       </li>
                     ))}
-                  </ol>
+                  </ul>
                 </article>
               ))}
             </div>
@@ -155,7 +157,7 @@ export default function Home() {
                   </div>
                   {project.image && (
                     <figure className="project-media">
-                      <Image src={project.image} alt={project.imageAlt ?? project.name} sizes="(max-width: 900px) 100vw, 440px" />
+                      <Image src={project.image} alt={project.imageAlt ?? project.name} sizes="(max-width: 900px) 100vw, 440px" loading="lazy" />
                     </figure>
                   )}
                 </article>
@@ -209,10 +211,7 @@ export default function Home() {
                   <div>
                     {group.items.map((item) => (
                       <span className="tech-item" key={item.name}>
-                        {item.icon && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={item.icon} alt="" aria-hidden="true" loading="lazy" />
-                        )}
+                        <SkillIcon name={item.name} />
                         {item.name}
                       </span>
                     ))}
@@ -229,7 +228,7 @@ export default function Home() {
             <div className="section-heading compact">
               <div>
                 <p className="eyebrow">Background</p>
-                <h2>Education &amp; achievements</h2>
+                <h2>{achievements.length ? 'Education & achievements' : 'Education & focus'}</h2>
               </div>
             </div>
             <div className="journey-grid">
@@ -240,16 +239,18 @@ export default function Home() {
                 <p>{education.institution}</p>
                 <p className="muted">{education.place}</p>
                 <p className="muted">{education.note}</p>
-                <div className="achievement-list">
-                  <p className="journey-kicker">Achievements</p>
-                  {achievements.map((item) => (
-                    <div className="achievement" key={item.title}>
-                      <span>{item.label}</span>
-                      <h4>{item.title}</h4>
-                      <p>{item.text}</p>
-                    </div>
-                  ))}
-                </div>
+                {achievements.length > 0 && (
+                  <div className="achievement-list">
+                    <p className="journey-kicker">Achievements</p>
+                    {achievements.map((item) => (
+                      <div className="achievement" key={item.title}>
+                        <span>{item.label}</span>
+                        <h4>{item.title}</h4>
+                        <p>{item.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </article>
               <div className="journey-stack">
                 {services.map((service) => (
@@ -269,7 +270,7 @@ export default function Home() {
           <div className="container split-layout">
             <div className="writing-title">
               <p className="eyebrow">Writing</p>
-              <h2>Notes from the backend</h2>
+              <h2>Notes from the Deep Chat</h2>
               <p>Articles on Medium about interviews, JavaScript internals and building APIs that scale.</p>
               <a className="text-link" href={profile.links.medium} target="_blank" rel="noreferrer">
                 All articles on Medium <Arrow />
