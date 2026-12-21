@@ -1,18 +1,25 @@
 // All portfolio content lives here so the page components stay purely presentational.
+// Images are imported statically so Next.js adds the deploy base path (e.g. GitHub Pages) to their URLs.
+
+import type { StaticImageData } from 'next/image';
+import profilePhoto from '@/assets/profile.jpg';
+import analyticsDashboardShot from '@/assets/projects/analytics-dashboard.jpg';
+import salesAcademyShot from '@/assets/projects/sales-academy.jpg';
+import gram2homeShot from '@/assets/projects/gram2home.jpg';
 
 export const profile = {
   name: 'Deepak Chaudhari',
   initials: 'DC',
-  role: 'Software Developer',
-  focus: 'Backend · APIs · Applied AI',
+  headline: 'Backend Developer · API & Quality Engineer · GenAI',
+  currentRole: 'Software Technician at Capgemini',
   location: 'Bengaluru, India',
   coordinates: '12.9716° N',
   email: 'deepakchaudhari705@gmail.com',
   phone: '+91 78958 40255',
   phoneHref: 'tel:+917895840255',
-  photo: '/profile.jpg',
+  photo: profilePhoto,
   intro:
-    'Backend developer with 3+ years of experience across Node.js, FastAPI, Next.js and SQL/NoSQL databases. I design scalable APIs, automation systems and AI chatbot integrations, with a track record in secure, learning and e-commerce products.',
+    'Software professional with 4+ years across backend development, API integration, enterprise applications and quality engineering. At Capgemini I work on backend integration, API testing, web and mobile QA, and Azure monitoring. Before that I built AI voice automation, analytics dashboards and e-commerce APIs with Python, FastAPI, Node.js and SQL/NoSQL databases.',
   links: {
     linkedin: 'https://www.linkedin.com/in/letsdeepchat',
     github: 'https://github.com/letsdeepchat',
@@ -20,8 +27,8 @@ export const profile = {
     leetcode: 'https://leetcode.com/letsdeepchat/',
     whatsapp: 'https://wa.me/917895840255',
   },
-  heroStack: ['Node.js', 'FastAPI', 'Next.js', 'PostgreSQL', 'OpenAI'],
-  clients: ['NABARD', 'NPCL', 'American Express', 'Wells Fargo'],
+  heroStack: ['Python', 'FastAPI', 'REST APIs', 'Azure', 'Postman', 'GenAI'],
+  companies: ['Capgemini', 'Questt AI', 'AB InBev', 'Karabi Software', 'Visionet Systems'],
 };
 
 export type Experience = {
@@ -30,24 +37,41 @@ export type Experience = {
   period: string;
   mode: string;
   title: string;
-  track: string;
+  projects?: string;
   tags: string[];
   impact: string[];
+  current?: boolean;
 };
 
 export const experience: Experience[] = [
   {
+    company: 'Capgemini',
+    mark: 'CG',
+    period: 'Jan 2026 — Present',
+    mode: 'Full-time · Current',
+    title: 'Software Technician',
+    projects: 'SalesAI Platform · Sobeys Kevel DXP Integration',
+    tags: ['Python', 'FastAPI', 'Azure Monitor', 'Azure SQL', 'Kevel Decision API', 'Postman', 'BrowserStack'],
+    impact: [
+      'SalesAI: supported backend API integration, REST validation, business rules, error handling and enterprise workflows.',
+      'SalesAI: investigated issues through Azure logging and monitoring, working with developers on troubleshooting.',
+      'Sobeys Kevel: tested Decision API eligibility, creative selection, no-fill, targeting, flights and frequency caps.',
+      'Verified ad rendering, impression and click tracking across Android, iOS and responsive web using BrowserStack, Appium and Logcat.',
+      'Compared staging against production, validated inventory forecasts, and owned test plans, defects and QA summaries.',
+    ],
+    current: true,
+  },
+  {
     company: 'Questt AI',
     mark: 'QA',
-    period: 'Jun 2025 — Present',
+    period: 'Jun 2025 — Oct 2025',
     mode: 'Full-time',
     title: 'Software Developer',
-    track: 'Backend / AI',
-    tags: ['FastAPI', 'PostgreSQL', 'Next.js', 'OpenAI', 'Postman'],
+    tags: ['Python', 'FastAPI', 'Asterisk ARI', 'Next.js', 'RBAC'],
     impact: [
-      'Developed a GST automation system on FastAPI and PostgreSQL, exposed through secure APIs.',
-      'Built authentication, configuration and APIs for the NPCL dashboard and integrated it with external systems.',
-      'Owned API testing in Postman, database connectivity and the OpenAI-powered chatbot.',
+      'Developed Asterisk ARI voice automation, real-time telephony APIs and FastAPI services.',
+      'Built a Next.js analytics dashboard with authentication and role-based access control.',
+      'Supported API and performance validation for the services behind it.',
     ],
   },
   {
@@ -56,12 +80,10 @@ export const experience: Experience[] = [
     period: 'Sep 2023 — Feb 2024',
     mode: 'Full-time',
     title: 'Technical Developer',
-    track: 'Backend',
-    tags: ['Node.js', 'Auth', 'Async I/O'],
+    tags: ['FastAPI', 'MongoDB', 'REST APIs', 'Analytics'],
     impact: [
-      'Developed scalable Node.js APIs that improved application performance by 25%.',
-      'Implemented secure authentication and authorisation, reducing security risk by 40%.',
-      'Used asynchronous, non-blocking patterns to keep services responsive under load.',
+      'Developed People Cycle analytics integrations and Sales Academy learning features.',
+      'Validated FastAPI and MongoDB data flows and reporting, and collaborated on requirements.',
     ],
   },
   {
@@ -70,12 +92,10 @@ export const experience: Experience[] = [
     period: 'Jun 2022 — Apr 2023',
     mode: 'Full-time',
     title: 'Web Developer',
-    track: 'Full Stack',
-    tags: ['MongoDB', 'JWT', 'Third-party APIs', 'Apache / Linux'],
+    tags: ['Node.js', 'Express.js', 'MongoDB', 'JavaScript'],
     impact: [
-      'Led MongoDB development that made data processing 50% faster.',
-      'Integrated third-party APIs to deliver a seamless customer experience.',
-      'Built a JWT-secured backend and deployed it on a Linux Apache server.',
+      'Built Gram2Home REST APIs with Node.js, Express.js and MongoDB for products, orders and retail workflows.',
+      'Supported the digitisation of Farmer Producer Organisation retail processes.',
     ],
   },
   {
@@ -83,13 +103,11 @@ export const experience: Experience[] = [
     mark: 'VS',
     period: 'Sep 2020 — May 2022',
     mode: 'Full-time',
-    title: 'Process Analyst',
-    track: 'Backend',
-    tags: ['ES6', 'Load balancing', 'Performance'],
+    title: 'Process Analyst / Developer',
+    tags: ['JavaScript', 'Workflow automation', 'Functional testing'],
     impact: [
-      'Improved backend scalability and reached 99.9% uptime with load balancing.',
-      'Shipped five strategic backend features using ES6 and asynchronous programming.',
-      'Optimised server-side code for performance and reliability.',
+      'Developed JavaScript features for title search, commitment management and chat-assistant automation.',
+      'Validated workflows and supported defect investigation and resolution.',
     ],
   },
 ];
@@ -99,66 +117,88 @@ export type Project = {
   name: string;
   type: string;
   description: string;
-  impact: string[];
   stack: string[];
-  github: string;
+  github?: string;
+  image?: StaticImageData;
+  imageAlt?: string;
+  note?: string;
 };
 
 export const projects: Project[] = [
   {
     number: '01',
-    name: 'NPCL Dashboard & Analytics',
-    type: 'Power management platform',
+    name: 'Sobeys Kevel DXP Integration',
+    type: 'API testing · Retail AdTech',
     description:
-      'A power management dashboard for NPCL with role-based access, real-time monitoring and detailed analytics.',
-    impact: ['Role-based access control', 'Real-time monitoring', 'Operational analytics'],
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL'],
-    github: 'https://github.com/letsdeepchat/NPCL-Dashboard',
+      'Validated ad delivery across Kevel APIs, web placements and mobile apps: campaign eligibility, creative dimensions, no-fill behaviour, rendering and tracking, investigated with Postman, BrowserStack and app logs.',
+    stack: ['Kevel Decision API', 'Postman', 'BrowserStack', 'Android', 'iOS', 'SQL'],
+    note: 'Client project at Capgemini',
   },
   {
     number: '02',
-    name: 'Asterisk ARI Voice Assistant',
-    type: 'Enterprise conversational AI',
+    name: 'SalesAI Platform',
+    type: 'Backend · AI-enabled application',
     description:
-      'An enterprise voice assistant for NPCL customer service that pairs OpenAI GPT-4 with Asterisk ARI for real-time telephony.',
-    impact: ['Live call handling', 'GPT-4 conversations', 'Telephony integration'],
-    stack: ['OpenAI GPT-4', 'Asterisk ARI', 'Telephony'],
-    github: 'https://github.com/letsdeepchat/AsteriskARI-Bot',
+      'Backend API integration, Azure monitoring, application logging and technical troubleshooting for an enterprise AI sales platform.',
+    stack: ['Python', 'FastAPI', 'Azure Monitor', 'Azure SQL'],
+    note: 'Client project at Capgemini',
   },
   {
     number: '03',
-    name: 'Sales Academy',
-    type: 'Learning platform',
+    name: 'Analytics Dashboard',
+    type: 'Full-stack development',
     description:
-      'A Node.js backend for an e-learning product with interactive modules, bookmarks, quizzes, videos and a leaderboard to lift learner engagement.',
-    impact: ['Interactive modules & quizzes', 'Video lessons & bookmarks', 'Leaderboard'],
-    stack: ['Node.js', 'Express.js', 'MongoDB'],
-    github: 'https://github.com/letsdeepchat/SalesAcademy',
+      'A Next.js analytics dashboard with authentication, role-based access control and backend API integration, tracking call volumes, languages and ticket status.',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'RBAC'],
+    github: 'https://github.com/letsdeepchat/NPCL-Dashboard',
+    image: analyticsDashboardShot,
+    imageAlt: 'Analytics dashboard showing call totals, average duration, languages and dockets',
   },
   {
     number: '04',
-    name: 'Gram2Home e-Commerce',
-    type: 'Commerce API system',
+    name: 'AI Voice Bot',
+    type: 'Backend · Telephony automation',
     description:
-      'Authentication, cart, payment gateway integration and a seamless product flow for a scalable, user-friendly shopping experience.',
-    impact: ['Secure authentication', 'Cart & checkout', 'Payment gateway'],
-    stack: ['Node.js', 'REST APIs', 'Payments'],
+      'Asterisk ARI integrations and real-time voice automation workflows built with Python and FastAPI.',
+    stack: ['Python', 'FastAPI', 'Asterisk ARI', 'LLM APIs'],
+    github: 'https://github.com/letsdeepchat/AsteriskARI-Bot',
+  },
+  {
+    number: '05',
+    name: 'People Cycle & Sales Academy',
+    type: 'Enterprise analytics · Learning',
+    description:
+      'FastAPI and MongoDB integrations behind reporting, analytics and learning-management workflows.',
+    stack: ['FastAPI', 'MongoDB', 'REST APIs'],
+    github: 'https://github.com/letsdeepchat/SalesAcademy',
+    image: salesAcademyShot,
+    imageAlt: 'Sales Academy course catalogue',
+  },
+  {
+    number: '06',
+    name: 'Gram2Home E-commerce',
+    type: 'Backend development',
+    description:
+      'Node.js, Express.js and MongoDB services for product, order and retail workflows that digitised Farmer Producer Organisation sales.',
+    stack: ['Node.js', 'Express.js', 'MongoDB'],
     github: 'https://github.com/letsdeepchat/E-commerceAPISystem',
+    image: gram2homeShot,
+    imageAlt: 'Gram2Home storefront home page',
   },
 ];
 
 export const certifications = [
   {
-    code: 'CL / 01',
-    title: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    focus: 'CLF-C01 · Cloud concepts · Security',
+    code: 'AI / 01',
+    title: 'Microsoft Agentic AI',
+    issuer: 'Microsoft',
+    focus: 'Agentic AI · AI-driven workflows',
   },
   {
-    code: 'AI / 02',
-    title: 'Agentic AI with LangChain & LangGraph',
-    issuer: 'Applied AI',
-    focus: 'Agents · Tool use · Orchestration',
+    code: 'ML / 02',
+    title: 'Artificial Intelligence & Machine Learning',
+    issuer: 'Professional certification',
+    focus: 'ML foundations · Applied AI',
   },
   {
     code: 'DS / 03',
@@ -168,48 +208,73 @@ export const certifications = [
   },
   {
     code: 'FS / 04',
-    title: 'The Complete Full-Stack Web Developer: Zero to Mastery',
+    title: 'Full Stack Development',
     issuer: 'Udemy',
     focus: 'Frontend · Backend · Databases',
   },
   {
-    code: 'FE / 05',
-    title: 'React + Redux',
-    issuer: 'Frontend engineering',
-    focus: 'Components · State management',
+    code: 'CL / 05',
+    title: 'AWS Certified Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    focus: 'Cloud concepts · Security',
   },
   {
-    code: 'QA / 06',
-    title: 'Selenium Essential Training',
-    issuer: 'Test automation',
-    focus: 'Browser automation · Testing',
+    code: 'AG / 06',
+    title: 'Agentic AI with LangChain & LangGraph',
+    issuer: 'Applied AI',
+    focus: 'Agents · Tool use · Orchestration',
   },
 ];
 
 const devicon = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}`;
 
-export const skillGroups = [
+export type Skill = { name: string; icon?: string };
+
+export const skillGroups: { label: string; items: Skill[] }[] = [
   {
-    label: 'Languages',
+    label: 'Programming',
     items: [
+      { name: 'Python', icon: devicon('python/python-original.svg') },
       { name: 'JavaScript', icon: devicon('javascript/javascript-original.svg') },
       { name: 'TypeScript', icon: devicon('typescript/typescript-original.svg') },
-      { name: 'Python', icon: devicon('python/python-original.svg') },
     ],
   },
   {
     label: 'Backend',
     items: [
+      { name: 'FastAPI', icon: devicon('fastapi/fastapi-original.svg') },
       { name: 'Node.js', icon: devicon('nodejs/nodejs-original.svg') },
       { name: 'Express.js', icon: devicon('express/express-original.svg') },
-      { name: 'FastAPI', icon: devicon('fastapi/fastapi-original.svg') },
+      { name: 'REST APIs' },
+      { name: 'API Integration' },
     ],
   },
   {
-    label: 'Frontend',
+    label: 'Testing',
     items: [
-      { name: 'React', icon: devicon('react/react-original.svg') },
-      { name: 'Next.js', icon: devicon('nextjs/nextjs-original.svg') },
+      { name: 'Postman', icon: devicon('postman/postman-original.svg') },
+      { name: 'Pytest', icon: devicon('pytest/pytest-original.svg') },
+      { name: 'API Testing' },
+      { name: 'Integration & Regression' },
+      { name: 'JSON/XML Validation' },
+    ],
+  },
+  {
+    label: 'Mobile & Web QA',
+    items: [
+      { name: 'Android', icon: devicon('android/android-original.svg') },
+      { name: 'iOS', icon: devicon('apple/apple-original.svg') },
+      { name: 'BrowserStack' },
+      { name: 'Appium & Logcat' },
+      { name: 'Cross-browser & Responsive' },
+    ],
+  },
+  {
+    label: 'Cloud',
+    items: [
+      { name: 'Microsoft Azure', icon: devicon('azure/azure-original.svg') },
+      { name: 'Azure Monitor' },
+      { name: 'Azure SQL', icon: devicon('azuresqldatabase/azuresqldatabase-original.svg') },
     ],
   },
   {
@@ -217,47 +282,100 @@ export const skillGroups = [
     items: [
       { name: 'PostgreSQL', icon: devicon('postgresql/postgresql-original.svg') },
       { name: 'MongoDB', icon: devicon('mongodb/mongodb-original.svg') },
-      { name: 'MySQL', icon: devicon('mysql/mysql-original.svg') },
+      { name: 'SQL' },
     ],
   },
   {
-    label: 'Cloud & AI',
+    label: 'AI & GenAI',
     items: [
+      { name: 'LLM API Integration' },
+      { name: 'Prompt Engineering' },
+      { name: 'AI Workflow Automation' },
+      { name: 'Agentic AI' },
+    ],
+  },
+  {
+    label: 'Security',
+    items: [{ name: 'JWT' }, { name: 'RBAC' }, { name: 'API Authentication' }, { name: 'Error Handling' }],
+  },
+  {
+    label: 'DevOps & Tools',
+    items: [
+      { name: 'Git', icon: devicon('git/git-original.svg') },
+      { name: 'GitHub', icon: devicon('github/github-original.svg') },
+      { name: 'Azure DevOps', icon: devicon('azuredevops/azuredevops-original.svg') },
+      { name: 'Jira', icon: devicon('jira/jira-original.svg') },
       { name: 'Docker', icon: devicon('docker/docker-original.svg') },
-      { name: 'AWS', icon: devicon('amazonwebservices/amazonwebservices-plain-wordmark.svg') },
-      { name: 'OpenAI', icon: 'https://cdn.simpleicons.org/openai/ffffff' },
+      { name: 'CI/CD' },
+    ],
+  },
+  {
+    label: 'Domain',
+    items: [
+      { name: 'Kevel Decision API' },
+      { name: 'Retail Media & AdTech' },
+      { name: 'Impression & Click Tracking' },
+      { name: 'Inventory Forecasting' },
     ],
   },
 ];
 
 export const education = {
-  period: '2014 — 2018',
+  period: 'Graduated 2018',
   degree: 'B.Tech in Computer Science & Engineering',
-  institution: 'Dr. A.P.J. Abdul Kalam Technical University',
-  note: 'Aggregate 67%. Foundations in algorithms, databases, operating systems and software engineering.',
+  institution: 'Shri Jeet Ram Smarak Institute of Engineering',
+  place: 'Bareilly, Uttar Pradesh · Affiliated to Dr. A.P.J. Abdul Kalam Technical University',
+  note: 'Foundations in algorithms, databases, operating systems, networks and software engineering.',
 };
+
+export const achievements = [
+  {
+    label: 'Capgemini',
+    title: '500+ candidate referrals',
+    text: 'Submitted more than 500 candidate referrals through Capgemini’s employee referral program.',
+  },
+  {
+    label: 'Engineering',
+    title: 'Enterprise QA & API contributions',
+    text: 'Backend, API and cloud QA, web and mobile investigations, and technical documentation on client programs.',
+  },
+  {
+    label: 'Learning',
+    title: 'Microsoft Agentic AI',
+    text: 'Completed Microsoft’s Agentic AI training and applying it to AI-driven automation.',
+  },
+];
 
 export const services = [
   {
     kicker: 'Core',
-    title: 'Backend Development',
-    text: 'Scalable APIs and services on Node.js and FastAPI, backed by well-designed SQL and NoSQL data.',
+    title: 'Backend & API Development',
+    text: 'Python/FastAPI and Node.js services with clean REST contracts, validation and error handling.',
   },
   {
-    kicker: 'Efficiency',
-    title: 'Automation Systems',
-    text: 'Pipelines such as GST automation that remove manual steps and keep data consistent.',
+    kicker: 'Quality',
+    title: 'API & Quality Engineering',
+    text: 'Functional, integration and regression testing across APIs, web and mobile, with clear defect evidence.',
+  },
+  {
+    kicker: 'Cloud',
+    title: 'Azure Monitoring',
+    text: 'Tracing issues through Azure Monitor logs and Azure SQL, and working with developers to fix them.',
   },
   {
     kicker: 'Applied AI',
-    title: 'Chatbot & Voice Integration',
-    text: 'OpenAI-powered chat and voice assistants wired into real business systems and telephony.',
+    title: 'GenAI & Voice Automation',
+    text: 'LLM integrations, prompt engineering and real-time voice bots on Asterisk ARI.',
   },
-  {
-    kicker: 'Security',
-    title: 'Secure Authentication',
-    text: 'JWT, OAuth flows and role-based access control built into the product from day one.',
-  },
+];
+
+export const navItems: [string, string][] = [
+  ['Experience', '#experience'],
+  ['Projects', '#projects'],
+  ['Skills', '#skills'],
+  ['Certifications', '#certifications'],
+  ['Achievements', '#journey'],
+  ['Contact', '#contact'],
 ];
 
 export const articles = [
@@ -287,10 +405,3 @@ export const articles = [
   },
 ];
 
-export const navItems: [string, string][] = [
-  ['Experience', '#experience'],
-  ['Work', '#projects'],
-  ['Capabilities', '#skills'],
-  ['Writing', '#writing'],
-  ['Contact', '#contact'],
-];

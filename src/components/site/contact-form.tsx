@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { profile } from '@/content/profile';
 
 type Status = { loading: boolean; message: string; error: boolean };
 
@@ -28,7 +29,11 @@ export default function ContactForm() {
       setValues({ fullname: '', email: '', message: '' });
       setStatus({ loading: false, message: 'Message sent. I’ll be in touch soon.', error: false });
     } catch {
-      setStatus({ loading: false, message: 'Something went wrong. Please email me directly.', error: true });
+      // Static hosts (e.g. GitHub Pages) have no API route: fall back to the visitor's mail app.
+      const subject = encodeURIComponent(`Portfolio enquiry from ${values.fullname}`);
+      const body = encodeURIComponent(`${values.message}\n\n${values.fullname} (${values.email})`);
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setStatus({ loading: false, message: 'Opening your email app to send this message…', error: false });
     }
   }
 
