@@ -58,9 +58,9 @@ export const experience: Experience[] = [
     projects: 'SalesAI Platform · Sobeys Kevel DXP Integration',
     tags: ['Python', 'FastAPI', 'Azure Monitor', 'Azure SQL', 'Kevel Decision API', 'Postman', 'BrowserStack'],
     impact: [
-      'SalesAI Platform: supported FastAPI backend integration, REST validation, business rules and error handling, tracing issues through Azure Monitor logs with developers.',
-      'Sobeys Kevel DXP: tested Kevel Decision API eligibility, targeting, creative selection, no-fill, flights and frequency caps, plus impression and click tracking.',
-      'Validated web, Android and iOS ad rendering with BrowserStack, Appium and Logcat, compared staging with production, and owned test plans, defects and QA summaries.',
+      'Supported SalesAI backend API integration and Azure Monitor troubleshooting.',
+      'Tested Kevel Decision API targeting, creatives and ad tracking for Sobeys.',
+      'Validated web, Android and iOS ad rendering with BrowserStack and Appium.',
     ],
     current: true,
   },
@@ -87,7 +87,7 @@ export const experience: Experience[] = [
     impact: [
       'Developed People Cycle analytics integrations on FastAPI and MongoDB.',
       'Built Sales Academy learning features for the sales enablement platform.',
-      'Validated data flows and reporting end to end, and collaborated with stakeholders on requirements.',
+      'Validated data flows and reporting, and collaborated on requirements.',
     ],
   },
   {
@@ -99,7 +99,7 @@ export const experience: Experience[] = [
     tags: ['Node.js', 'Express.js', 'MongoDB', 'JavaScript'],
     impact: [
       'Built Gram2Home REST APIs with Node.js, Express.js and MongoDB for products and orders.',
-      'Modelled retail workflows in MongoDB and integrated third-party APIs into the purchase flow.',
+      'Modelled retail workflows in MongoDB and integrated third-party APIs.',
       'Supported the digitisation of Farmer Producer Organisation retail processes.',
     ],
   },

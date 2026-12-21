@@ -52,7 +52,7 @@ export default function Home() {
                 <a className="button button-ghost" href={profile.links.github} target="_blank" rel="noreferrer">
                   GitHub <Arrow />
                 </a>
-                <a className="text-link" href="#contact">
+                <a className="button button-ghost" href="#contact">
                   Contact me <Arrow />
                 </a>
               </div>
