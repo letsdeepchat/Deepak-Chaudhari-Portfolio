@@ -47,3 +47,23 @@ You can connect via:
 
 <img width="460" height="460" alt="image" src="https://github.com/user-attachments/assets/ba483dd1-f53f-422c-9f07-2a9a934e53f9" />
 
+
+## Running the site
+
+```bash
+npm install
+npm run dev     # http://localhost:9003
+npm run build
+```
+
+All page content (experience, projects, skills, certifications, articles) lives in `src/content/profile.ts`.
+
+### Deploying on Vercel
+
+Import the repository in Vercel (framework preset: Next.js) and add these environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend key used by the contact form (`/api/send`) |
+| `CONTACT_TO_EMAIL` | Optional. Inbox that receives contact messages |
+| `NEXT_PUBLIC_SITE_URL` | Optional. Public URL used for social preview images |
