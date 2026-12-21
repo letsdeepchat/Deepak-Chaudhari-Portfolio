@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Source_Serif_4 } from 'next/font/google';
 import './portfolio.css';
+import profilePhoto from '@/assets/profile.jpg';
 import { AnalyticsProvider } from '@/components/analytics-provider';
 
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sans' });
@@ -11,9 +12,9 @@ const serif = Source_Serif_4({
   variable: '--font-serif',
 });
 
-const title = 'Deepak Chaudhari — Backend Developer';
+const title = 'Deepak Chaudhari — Backend Developer, API & Quality Engineer';
 const description =
-  'Backend developer (3+ years) building scalable APIs, automation systems and AI chatbot integrations with Node.js, FastAPI, Next.js and SQL/NoSQL databases.';
+  'Deepak Chaudhari: backend developer and API & quality engineer with 4+ years in Python, FastAPI, Node.js, Azure and GenAI. Software Technician at Capgemini, Bengaluru.';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
 
@@ -21,10 +22,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
-  keywords: ['Backend Developer', 'Node.js', 'FastAPI', 'Next.js', 'PostgreSQL', 'APIs', 'Automation', 'Chatbots', 'OpenAI'],
+  keywords: ['Backend Developer', 'Python', 'FastAPI', 'API Testing', 'SDET', 'Integration Engineer', 'Azure', 'GenAI', 'Agentic AI'],
   authors: [{ name: 'Deepak Chaudhari' }],
-  openGraph: { type: 'website', title, description, images: ['/profile.jpg'] },
-  twitter: { card: 'summary', title, description, images: ['/profile.jpg'] },
+  openGraph: { type: 'website', title, description, images: [profilePhoto.src] },
+  twitter: { card: 'summary', title, description, images: [profilePhoto.src] },
 };
 
 export const viewport: Viewport = { themeColor: '#020617' };

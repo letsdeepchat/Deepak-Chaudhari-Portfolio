@@ -1,7 +1,9 @@
+import Image from 'next/image';
 import SiteHeader from '@/components/site/site-header';
 import Motion from '@/components/site/motion';
 import ContactForm from '@/components/site/contact-form';
 import {
+  achievements,
   articles,
   certifications,
   education,
@@ -29,28 +31,34 @@ export default function Home() {
           <div className="container hero-layout">
             <div className="hero-copy">
               <p className="eyebrow">
-                <span className="status-dot" /> {profile.role} · {profile.focus}
+                <span className="status-dot" /> {profile.currentRole}
               </p>
               <h1>
                 Hi, I’m
                 <br />
                 <em>{profile.name}.</em>
               </h1>
+              <p className="hero-headline">{profile.headline}</p>
               <p className="hero-intro">{profile.intro}</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">
                   View my projects <Arrow />
                 </a>
+                <a className="button button-ghost" href={profile.links.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn <Arrow />
+                </a>
+                <a className="button button-ghost" href={profile.links.github} target="_blank" rel="noreferrer">
+                  GitHub <Arrow />
+                </a>
                 <a className="text-link" href="#contact">
-                  Let’s talk <Arrow />
+                  Contact me <Arrow />
                 </a>
               </div>
             </div>
 
             <div className="hero-visual">
               <figure className="portrait-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={profile.photo} alt={profile.name} width={460} height={460} />
+                <Image src={profile.photo} alt={`Portrait of ${profile.name}`} priority sizes="(max-width: 900px) 330px, 290px" />
                 <figcaption className="portrait-caption">
                   <span>Based in {profile.location}</span>
                   <span>{profile.coordinates}</span>
@@ -59,7 +67,7 @@ export default function Home() {
             </div>
           </div>
           <div className="container hero-foot">
-            <span>Worked with · {profile.clients.join(' · ')}</span>
+            <span>Experience at · {profile.companies.join(' · ')}</span>
             <span>{profile.heroStack.join(' · ')}</span>
           </div>
         </section>
@@ -73,8 +81,8 @@ export default function Home() {
                 <h2>Professional experience</h2>
               </div>
               <p>
-                Shipping backend systems since 2020, from load-balanced services and secure auth to GST automation
-                and AI assistants in production.
+                4+ years across backend development, API integration and quality engineering, from workflow
+                automation and e-commerce APIs to voice AI and retail AdTech.
               </p>
             </div>
             <div className="experience-stack">
@@ -85,12 +93,12 @@ export default function Home() {
                     <div>
                       <p className="eyebrow">{job.period}</p>
                       <h3>{job.company}</h3>
-                      <p>{job.mode}</p>
+                      <p className={job.current ? 'is-current' : undefined}>{job.mode}</p>
                     </div>
                   </div>
                   <div className="experience-role">
-                    <p>{job.title}</p>
-                    <h3>{job.track}</h3>
+                    <p className="experience-title">{job.title}</p>
+                    {job.projects && <h3 className="experience-projects">{job.projects}</h3>}
                     <div className="chip-list">
                       {job.tags.map((tag) => (
                         <span key={tag}>{tag}</span>
@@ -119,33 +127,37 @@ export default function Home() {
                 <p className="eyebrow">Selected work</p>
                 <h2>Projects</h2>
               </div>
-              <p>From utility dashboards to voice AI: each project starts with a real operational problem and ends with a working system.</p>
+              <p>Enterprise integrations, AI automation and product backends. Client work is described without confidential data.</p>
             </div>
             <div className="projects-list">
               {projects.map((project) => (
-                <article className="project" key={project.name}>
+                <article className={project.image ? 'project has-media' : 'project'} key={project.name}>
                   <div className="project-number">{project.number}</div>
-                  <div>
+                  <div className="project-body">
                     <p className="project-type">{project.type}</p>
                     <h3>{project.name}</h3>
                     <p className="project-description">{project.description}</p>
-                    <ul className="impact-list">
-                      {project.impact.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
                     <div className="chip-list stack-list">
                       {project.stack.map((item) => (
                         <span key={item}>{item}</span>
                       ))}
                     </div>
                     <div className="project-actions">
-                      <a className="project-action" href={project.github} target="_blank" rel="noreferrer">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="https://cdn.simpleicons.org/github/ffffff" alt="" aria-hidden="true" /> GitHub repository
-                      </a>
+                      {project.github ? (
+                        <a className="project-action" href={project.github} target="_blank" rel="noreferrer">
+                          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                          GitHub repository
+                        </a>
+                      ) : (
+                        <span className="project-note">{project.note}</span>
+                      )}
                     </div>
                   </div>
+                  {project.image && (
+                    <figure className="project-media">
+                      <Image src={project.image} alt={project.imageAlt ?? project.name} sizes="(max-width: 900px) 100vw, 440px" />
+                    </figure>
+                  )}
                 </article>
               ))}
             </div>
@@ -160,7 +172,7 @@ export default function Home() {
                 <p className="eyebrow">Credentials</p>
                 <h2>Certifications</h2>
               </div>
-              <p>Programs that broadened my work across cloud, data science, agentic AI and full-stack engineering.</p>
+              <p>Programs that broadened my work across agentic AI, machine learning, data science, cloud and full-stack engineering.</p>
             </div>
             <div className="certification-grid">
               {certifications.map((cert) => (
@@ -185,20 +197,22 @@ export default function Home() {
               <p className="eyebrow">Capabilities</p>
               <h2>Technical skills</h2>
               <p>
-                I care about the whole backend: APIs that stay understandable, data that is modelled deliberately, and
-                services that keep running when traffic spikes.
+                Backend engineering and quality engineering in one toolkit: I build APIs, then prove they behave
+                across web, mobile and cloud.
               </p>
             </div>
             <div className="skill-board">
               {skillGroups.map((group, index) => (
                 <div className="skill-row" key={group.label}>
-                  <span className="skill-index">0{index + 1}</span>
+                  <span className="skill-index">{String(index + 1).padStart(2, '0')}</span>
                   <h3>{group.label}</h3>
                   <div>
                     {group.items.map((item) => (
                       <span className="tech-item" key={item.name}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={item.icon} alt="" aria-hidden="true" loading="lazy" />
+                        {item.icon && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={item.icon} alt="" aria-hidden="true" loading="lazy" />
+                        )}
                         {item.name}
                       </span>
                     ))}
@@ -215,7 +229,7 @@ export default function Home() {
             <div className="section-heading compact">
               <div>
                 <p className="eyebrow">Background</p>
-                <h2>Education &amp; focus</h2>
+                <h2>Education &amp; achievements</h2>
               </div>
             </div>
             <div className="journey-grid">
@@ -224,7 +238,18 @@ export default function Home() {
                 <p className="journey-kicker">Education</p>
                 <h3>{education.degree}</h3>
                 <p>{education.institution}</p>
+                <p className="muted">{education.place}</p>
                 <p className="muted">{education.note}</p>
+                <div className="achievement-list">
+                  <p className="journey-kicker">Achievements</p>
+                  {achievements.map((item) => (
+                    <div className="achievement" key={item.title}>
+                      <span>{item.label}</span>
+                      <h4>{item.title}</h4>
+                      <p>{item.text}</p>
+                    </div>
+                  ))}
+                </div>
               </article>
               <div className="journey-stack">
                 {services.map((service) => (
@@ -278,8 +303,8 @@ export default function Home() {
               <p className="eyebrow">Start a conversation</p>
               <h2>Get in touch</h2>
               <p>
-                I’m open to backend and applied-AI roles, freelance API work, and conversations about automation and
-                scalable systems.
+                I’m open to Backend, Python/FastAPI, API automation, SDET, integration engineering and GenAI backend
+                roles.
               </p>
               <a className="mail-link" href={`mailto:${profile.email}`}>
                 {profile.email} <Arrow />
