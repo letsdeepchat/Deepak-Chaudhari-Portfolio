@@ -6,6 +6,9 @@ import profilePhoto from '@/assets/profile.jpg';
 import analyticsDashboardShot from '@/assets/projects/analytics-dashboard.jpg';
 import salesAcademyShot from '@/assets/projects/sales-academy.jpg';
 import gram2homeShot from '@/assets/projects/gram2home.jpg';
+import sobeysKevelVisual from '@/assets/projects/sobeys-kevel.svg';
+import salesAiVisual from '@/assets/projects/salesai-platform.svg';
+import voiceBotVisual from '@/assets/projects/ai-voice-bot.svg';
 
 export const profile = {
   name: 'Deepak Chaudhari',
@@ -34,6 +37,8 @@ export const profile = {
 export type Experience = {
   company: string;
   mark: string;
+  /** Optional logo path relative to the site root, e.g. 'images/logos/capgemini.svg'. Falls back to `mark`. */
+  logo?: string;
   period: string;
   mode: string;
   title: string;
@@ -53,11 +58,9 @@ export const experience: Experience[] = [
     projects: 'SalesAI Platform · Sobeys Kevel DXP Integration',
     tags: ['Python', 'FastAPI', 'Azure Monitor', 'Azure SQL', 'Kevel Decision API', 'Postman', 'BrowserStack'],
     impact: [
-      'SalesAI: supported backend API integration, REST validation, business rules, error handling and enterprise workflows.',
-      'SalesAI: investigated issues through Azure logging and monitoring, working with developers on troubleshooting.',
-      'Sobeys Kevel: tested Decision API eligibility, creative selection, no-fill, targeting, flights and frequency caps.',
-      'Verified ad rendering, impression and click tracking across Android, iOS and responsive web using BrowserStack, Appium and Logcat.',
-      'Compared staging against production, validated inventory forecasts, and owned test plans, defects and QA summaries.',
+      'SalesAI Platform: supported FastAPI backend integration, REST validation, business rules and error handling, tracing issues through Azure Monitor logs with developers.',
+      'Sobeys Kevel DXP: tested Kevel Decision API eligibility, targeting, creative selection, no-fill, flights and frequency caps, plus impression and click tracking.',
+      'Validated web, Android and iOS ad rendering with BrowserStack, Appium and Logcat, compared staging with production, and owned test plans, defects and QA summaries.',
     ],
     current: true,
   },
@@ -82,8 +85,9 @@ export const experience: Experience[] = [
     title: 'Technical Developer',
     tags: ['FastAPI', 'MongoDB', 'REST APIs', 'Analytics'],
     impact: [
-      'Developed People Cycle analytics integrations and Sales Academy learning features.',
-      'Validated FastAPI and MongoDB data flows and reporting, and collaborated on requirements.',
+      'Developed People Cycle analytics integrations on FastAPI and MongoDB.',
+      'Built Sales Academy learning features for the sales enablement platform.',
+      'Validated data flows and reporting end to end, and collaborated with stakeholders on requirements.',
     ],
   },
   {
@@ -94,7 +98,8 @@ export const experience: Experience[] = [
     title: 'Web Developer',
     tags: ['Node.js', 'Express.js', 'MongoDB', 'JavaScript'],
     impact: [
-      'Built Gram2Home REST APIs with Node.js, Express.js and MongoDB for products, orders and retail workflows.',
+      'Built Gram2Home REST APIs with Node.js, Express.js and MongoDB for products and orders.',
+      'Modelled retail workflows in MongoDB and integrated third-party APIs into the purchase flow.',
       'Supported the digitisation of Farmer Producer Organisation retail processes.',
     ],
   },
@@ -106,7 +111,8 @@ export const experience: Experience[] = [
     title: 'Process Analyst / Developer',
     tags: ['JavaScript', 'Workflow automation', 'Functional testing'],
     impact: [
-      'Developed JavaScript features for title search, commitment management and chat-assistant automation.',
+      'Developed JavaScript features for title search and commitment management workflows.',
+      'Built chat-assistant automation features for the same operations team.',
       'Validated workflows and supported defect investigation and resolution.',
     ],
   },
@@ -133,6 +139,8 @@ export const projects: Project[] = [
       'Validated ad delivery across Kevel APIs, web placements and mobile apps: campaign eligibility, creative dimensions, no-fill behaviour, rendering and tracking, investigated with Postman, BrowserStack and app logs.',
     stack: ['Kevel Decision API', 'Postman', 'BrowserStack', 'Android', 'iOS', 'SQL'],
     note: 'Client project at Capgemini',
+    image: sobeysKevelVisual,
+    imageAlt: 'Ad decisioning flow from request through the Kevel Decision API to web, Android and iOS placements',
   },
   {
     number: '02',
@@ -142,17 +150,19 @@ export const projects: Project[] = [
       'Backend API integration, Azure monitoring, application logging and technical troubleshooting for an enterprise AI sales platform.',
     stack: ['Python', 'FastAPI', 'Azure Monitor', 'Azure SQL'],
     note: 'Client project at Capgemini',
+    image: salesAiVisual,
+    imageAlt: 'Illustrative SalesAI dashboard with revenue growth, deal velocity, pipeline and win probability',
   },
   {
     number: '03',
-    name: 'Analytics Dashboard',
+    name: 'NPCL Dashboard',
     type: 'Full-stack development',
     description:
       'A Next.js analytics dashboard with authentication, role-based access control and backend API integration, tracking call volumes, languages and ticket status.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'RBAC'],
     github: 'https://github.com/letsdeepchat/NPCL-Dashboard',
     image: analyticsDashboardShot,
-    imageAlt: 'Analytics dashboard showing call totals, average duration, languages and dockets',
+    imageAlt: 'NPCL Dashboard showing call totals, average duration, languages and dockets',
   },
   {
     number: '04',
@@ -162,6 +172,8 @@ export const projects: Project[] = [
       'Asterisk ARI integrations and real-time voice automation workflows built with Python and FastAPI.',
     stack: ['Python', 'FastAPI', 'Asterisk ARI', 'LLM APIs'],
     github: 'https://github.com/letsdeepchat/AsteriskARI-Bot',
+    image: voiceBotVisual,
+    imageAlt: 'Asterisk ARI call flow from caller through FastAPI to LLM and speech services',
   },
   {
     number: '05',
@@ -226,25 +238,24 @@ export const certifications = [
   },
 ];
 
-const devicon = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}`;
-
-export type Skill = { name: string; icon?: string };
+// Every skill name maps to a bundled icon in src/components/site/skill-icon.tsx.
+export type Skill = { name: string };
 
 export const skillGroups: { label: string; items: Skill[] }[] = [
   {
     label: 'Programming',
     items: [
-      { name: 'Python', icon: devicon('python/python-original.svg') },
-      { name: 'JavaScript', icon: devicon('javascript/javascript-original.svg') },
-      { name: 'TypeScript', icon: devicon('typescript/typescript-original.svg') },
+      { name: 'Python' },
+      { name: 'JavaScript' },
+      { name: 'TypeScript' },
     ],
   },
   {
     label: 'Backend',
     items: [
-      { name: 'FastAPI', icon: devicon('fastapi/fastapi-original.svg') },
-      { name: 'Node.js', icon: devicon('nodejs/nodejs-original.svg') },
-      { name: 'Express.js', icon: devicon('express/express-original.svg') },
+      { name: 'FastAPI' },
+      { name: 'Node.js' },
+      { name: 'Express.js' },
       { name: 'REST APIs' },
       { name: 'API Integration' },
     ],
@@ -252,8 +263,8 @@ export const skillGroups: { label: string; items: Skill[] }[] = [
   {
     label: 'Testing',
     items: [
-      { name: 'Postman', icon: devicon('postman/postman-original.svg') },
-      { name: 'Pytest', icon: devicon('pytest/pytest-original.svg') },
+      { name: 'Postman' },
+      { name: 'Pytest' },
       { name: 'API Testing' },
       { name: 'Integration & Regression' },
       { name: 'JSON/XML Validation' },
@@ -262,8 +273,8 @@ export const skillGroups: { label: string; items: Skill[] }[] = [
   {
     label: 'Mobile & Web QA',
     items: [
-      { name: 'Android', icon: devicon('android/android-original.svg') },
-      { name: 'iOS', icon: devicon('apple/apple-original.svg') },
+      { name: 'Android' },
+      { name: 'iOS' },
       { name: 'BrowserStack' },
       { name: 'Appium & Logcat' },
       { name: 'Cross-browser & Responsive' },
@@ -272,16 +283,16 @@ export const skillGroups: { label: string; items: Skill[] }[] = [
   {
     label: 'Cloud',
     items: [
-      { name: 'Microsoft Azure', icon: devicon('azure/azure-original.svg') },
+      { name: 'Microsoft Azure' },
       { name: 'Azure Monitor' },
-      { name: 'Azure SQL', icon: devicon('azuresqldatabase/azuresqldatabase-original.svg') },
+      { name: 'Azure SQL' },
     ],
   },
   {
     label: 'Databases',
     items: [
-      { name: 'PostgreSQL', icon: devicon('postgresql/postgresql-original.svg') },
-      { name: 'MongoDB', icon: devicon('mongodb/mongodb-original.svg') },
+      { name: 'PostgreSQL' },
+      { name: 'MongoDB' },
       { name: 'SQL' },
     ],
   },
@@ -301,11 +312,11 @@ export const skillGroups: { label: string; items: Skill[] }[] = [
   {
     label: 'DevOps & Tools',
     items: [
-      { name: 'Git', icon: devicon('git/git-original.svg') },
-      { name: 'GitHub', icon: devicon('github/github-original.svg') },
-      { name: 'Azure DevOps', icon: devicon('azuredevops/azuredevops-original.svg') },
-      { name: 'Jira', icon: devicon('jira/jira-original.svg') },
-      { name: 'Docker', icon: devicon('docker/docker-original.svg') },
+      { name: 'Git' },
+      { name: 'GitHub' },
+      { name: 'Azure DevOps' },
+      { name: 'Jira' },
+      { name: 'Docker' },
       { name: 'CI/CD' },
     ],
   },
@@ -321,30 +332,15 @@ export const skillGroups: { label: string; items: Skill[] }[] = [
 ];
 
 export const education = {
-  period: 'Graduated 2018',
+  period: '2014 — 2018',
   degree: 'B.Tech in Computer Science & Engineering',
-  institution: 'Shri Jeet Ram Smarak Institute of Engineering',
-  place: 'Bareilly, Uttar Pradesh · Affiliated to Dr. A.P.J. Abdul Kalam Technical University',
+  institution: 'Dr. A.P.J. Abdul Kalam Technical University',
+  place: 'Shri Jeet Ram Smarak Institute of Engineering, Bareilly, Uttar Pradesh',
   note: 'Foundations in algorithms, databases, operating systems, networks and software engineering.',
 };
 
-export const achievements = [
-  {
-    label: 'Capgemini',
-    title: '500+ candidate referrals',
-    text: 'Submitted more than 500 candidate referrals through Capgemini’s employee referral program.',
-  },
-  {
-    label: 'Engineering',
-    title: 'Enterprise QA & API contributions',
-    text: 'Backend, API and cloud QA, web and mobile investigations, and technical documentation on client programs.',
-  },
-  {
-    label: 'Learning',
-    title: 'Microsoft Agentic AI',
-    text: 'Completed Microsoft’s Agentic AI training and applying it to AI-driven automation.',
-  },
-];
+// College achievements, shown in the Education card. Add up to three verified items; the block hides while empty.
+export const achievements: { label: string; title: string; text: string }[] = [];
 
 export const services = [
   {
@@ -374,7 +370,7 @@ export const navItems: [string, string][] = [
   ['Projects', '#projects'],
   ['Skills', '#skills'],
   ['Certifications', '#certifications'],
-  ['Achievements', '#journey'],
+  ['Education', '#journey'],
   ['Contact', '#contact'],
 ];
 
