@@ -183,7 +183,6 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--heading); font-weight:
 .hero-headline { margin-top: clamp(10px, 1.8vh, 18px); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: #cbd5e1; }
 .hero-intro { margin-top: clamp(8px, 1.4vh, 14px); max-width: 650px; font-size: clamp(15px, 2.1vh, 17px); color: var(--muted); }
 .hero-actions { margin-top: clamp(16px, 3vh, 30px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
-.hero-actions .text-link { margin-left: 8px; }
 .hero-copy { animation: hero-in 0.8s var(--ease) both; }
 .hero-visual { animation: hero-in 0.8s 0.12s var(--ease) both; }
 .portrait-frame {
